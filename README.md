@@ -4,7 +4,8 @@ A static practice site for GATE Engineering Sciences (XE), built in the same sty
 
 - **Your sections:** tick the two optional sections you will answer. The plan, topics, mixed practice and full mock then use only those, and you can switch at any time
 - **Today:** a day-by-day plan that counts down to your exam date and rebalances if you miss a day
-- **Topics:** 34 topics with short notes and a common trap for each, plus 10-question practice sets
+- **Notes:** full notes for Engineering Mathematics and all three sections, read directly on the site: concepts, formula tables, worked examples and practice questions with answers
+- **Topics:** 34 topics with short notes and a common trap for each, a link to their part of the full notes, and 10-question practice sets
 - **Questions:** 194 templates in GATE's three formats: MCQ, MSQ (one or more correct) and NAT (type a number). Most generate fresh numbers every time
 - **Mock:** a full XE subject mock (XE-A 11 questions + 22 from each of your two sections = 55 questions, 85 marks, 150 minutes), plus section tests with the real section sizes. MCQs carry GATE negative marking; MSQ and NAT do not
 - **Mistakes:** wrong answers come back after 1, 3 and 7 days, with new numbers where possible
@@ -20,4 +21,4 @@ Settings → Pages → Source: *Deploy from a branch* → Branch: `main`, folder
 
 ## Develop
 
-Open `index.html` in a browser; there is no build step. After changing questions, run `node test/test.js` (needs Node and Python 3). It builds every template on hundreds of seeds, checks each question's shape and text, and re-solves the numeric answers independently from the question text. The re-solvers use numerical integration, contour sums, RK4, numerical beam deflection and root finding.
+Open `index.html` in a browser. The notes are written in Markdown in `notes/`; after editing them, run `node tools/build-notes.js` (needs pandoc) to refresh `js/articles.js`, which the site reads. After changing questions, run `node test/test.js` (needs Node and Python 3). It builds every template on hundreds of seeds, checks each question's shape and text, and re-solves the numeric answers independently from the question text. The re-solvers use numerical integration, contour sums, RK4, numerical beam deflection and root finding.

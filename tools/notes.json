@@ -1,0 +1,7 @@
+[
+  { "id": "guide", "file": "notes/00_Exam_Guide.md" },
+  { "id": "xa", "area": "xa", "file": "notes/01_Engineering_Mathematics.md", "title": "Engineering Mathematics (XE-A)" },
+  { "id": "xc", "area": "xc", "file": "notes/02_Materials_Science.md", "title": "Materials Science (XE-C)" },
+  { "id": "xd", "area": "xd", "file": "notes/03_Solid_Mechanics.md", "title": "Solid Mechanics (XE-D)" },
+  { "id": "xe", "area": "xe", "file": "notes/04_Thermodynamics.md", "title": "Thermodynamics (XE-E)" }
+]
