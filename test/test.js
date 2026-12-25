@@ -37,7 +37,7 @@ for (const id in G.T) {
     const c = q.chk || {};
     if (c.py) ext.push({ kind: 'py', id, s, code: c.py, want: c.out });
     if (c.sql) ext.push({ kind: 'sql', id, s, code: c.sql, q: c.q, lo: q.lo, hi: q.hi });
-    if (G.T[id].bank && q.type === 'mcq' && /<pre><code>/.test(q.q) && /print/.test(q.q)) ext.push({ kind: 'py', id, s, code: unesc(q.q.match(/<pre><code>([\s\S]*?)<\/code><\/pre>/)[1]), want: unesc(strip(q.o[q.a])) });
+    if (G.T[id].bank && q.type === 'mcq' && /<pre><code>/.test(q.q) && /print/.test(q.q)) ext.push({ kind: 'py', id, s, code: unesc(q.q.match(/<pre><code>([\s\S]*?)<\/code><\/pre>/)[1]), want: unesc(strip(q.o[q.a].replace(/<br>/g, '\n'))) });
     if (c.g) { const { n: N, E, s: S, t } = c.g, d = Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => i === j ? 0 : Infinity)); E.forEach(([a, b, w]) => { d[a][b] = Math.min(d[a][b], w); d[b][a] = Math.min(d[b][a], w); }); for (let k = 0; k < N; k++) for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) d[i][j] = Math.min(d[i][j], d[i][k] + d[k][j]); solved++; if (G.grade(q, String(d[S][t])) !== true) fail(id, s, q, 'Floyd says ' + d[S][t]); }
     if (c.dsep) { // independence checked numerically with random CPTs
       const { E, items } = c.dsep, par = [0, 1, 2, 3, 4].map(v => E.filter(e => e[1] === v).map(e => e[0]));
@@ -73,7 +73,7 @@ if (Object.keys(byId).length) console.log('failures by template:', JSON.stringif
 const AP = path.join(root, 'js/articles.js');
 if (fs.existsSync(AP)) { const ART = require(AP); TOPICS.forEach(t => { const a = ART.find(x => x.area === t.area), r = (SITE.refs || {})[t.id]; if (!a) { console.log('no notes article for area', t.area); bad++; } else if (!r || !a.toc.some(e => e[0] === 's' + r.replace('.', '-'))) { console.log('topic', t.id, 'has no matching notes section', r); bad++; } }); ART.forEach(a => { if (/github\.com/i.test(a.html)) { console.log('article', a.id, 'links to GitHub'); bad++; } if (/href="#(?!\/notes)/.test(a.html)) { console.log('article', a.id, 'has a hash link the router cannot follow'); bad++; } }); console.log(`${ART.length} notes articles, ${ART.reduce((s, a) => s + a.toc.filter(e => e[2] === 2).length, 0)} sections`); }
 else { console.log('missing js/articles.js'); bad++; }
-const nP = Object.values(G.T).filter(x => x.pyq).length; if (nP) console.log(`${nP} previous-year questions from ${new Set(Object.values(G.T).filter(x => x.pyq).map(x => x.pyq.split(' · Q')[0])).size} paper(s)`);
+const nP = Object.values(G.T).filter(x => x.pyq).length; if (nP) console.log(`${nP} previous-year questions from ${new Set(Object.values(G.T).filter(x => x.pyq).map(x => x.pyq.split(' · ')[0])).size} paper(s)`);
 const kinds = Object.keys(G.T).reduce((a, k) => { const q = G.make(k, 1); a[q.type] = (a[q.type] || 0) + 1; return a; }, {});
 console.log(`${Object.keys(G.T).length} templates (${Object.entries(kinds).map(([k, v]) => v + ' ' + k.toUpperCase()).join(', ')}), ${n} questions built, ${solved} answers checked independently, ${bad} problems`);
 process.exit(bad ? 1 : 0);
